@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Fun Facts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+        #fact {
+            font-size: 24px;
+            margin: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Random Fun Facts</h1>
+    <div id="fact">Loading...</div>
+    <button onclick="getFact()">Get New Fact</button>
+    <script>
+        async function getFact() {
+            try {
+                const response = await fetch('https://uselessfacts.jsph.pl/random.json?language=en');
+                const data = await response.json();
+                document.getElementById('fact').innerText = data.text;
+            } catch (error) {
+                document.getElementById('fact').innerText = 'Failed to load fact. Try again.';
+            }
+        }
+        // Load initial fact
+        getFact();
+    </script>
+</body>
+</html>
